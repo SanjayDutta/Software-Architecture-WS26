@@ -9,7 +9,7 @@
 
 ### 1.1 Purpose and scope
 
-This document specifies the non-functional requirements (NFRs) of GOSPL. It defines **how well** the system must perform its functions, not what the functions are. The functional requirements are in `functional.md`. The NFRs apply to the whole platform: Identity & Delegation Gateway, Dynamic Rules & Weighting Engine, Live Ballot Broker, and Security & Auditability (PIBA, *Idea*).
+This document specifies the non-functional requirements (NFRs) of GOSPL. It defines **how well** the system must perform its functions, not what the functions are. The functional requirements are in `functional.md`. The NFRs apply to the whole platform.
 
 Out of scope, consistent with the stakeholder analysis: legal interpretation or certification by the software, the authoritative share register itself, shareholders' internal decision making, and venue logistics. Requirements are written for a production-like system. The Sprint 3 prototype verifies them at reduced scale where full scale is not feasible (this is stated in the *Verification* field where relevant).
 
@@ -52,7 +52,7 @@ Each requirement is written as one Volere requirements shell. The shell fields a
 | **Customer Dissatisfaction** | Degree of stakeholder unhappiness if the requirement is not part of the final product, scale 1 (hardly matters) to 5 (extremely displeased). |
 | **Priority** | MoSCoW rating of the value of the requirement (Section 1.4). |
 | **Conflicts** | Other requirements or stakeholder concerns that cannot be fully satisfied together with this one (see Section 7). |
-| **Supporting Materials** | Pointers to the artifacts from which the requirement is derived: stakeholder concerns `Sxx-Cyy`, quality goals `QG1`–`QG10` (master-document change requests `CR-QG-nnn`), goal-model elements `Gx`/`Tx.y`, use-case steps, PIBA items. |
+| **Supporting Materials** | Pointers to the artifacts from which the requirement is derived: stakeholder concerns `Sxx-Cyy`, quality goals `QG1`–`QG10` (master-document change requests `CR-QG-nnn`), goal-model elements `Gx`/`Tx.y` and use-case steps. |
 | **History** | Creation and change of the requirement. |
 
 ### 1.4 Conventions
@@ -67,18 +67,18 @@ Each requirement is written as one Volere requirements shell. The shell fields a
 
 ## 2. Selection of quality characteristics (ISO/IEC 25010)
 
-ISO/IEC 25010 defines eight product quality characteristics in the 2011 edition (a ninth, *Safety*, was added in 2023, when *Usability* became *Interaction capability* and *Portability* became *Flexibility*). We examined every characteristic and sub-characteristic against the PIBA, the goal model quality goals, the stakeholder concerns and the use cases. The team rates relevance as **Critical**, **High**, **Medium** or **Not relevant**. Since v0.2 the quality goals QG1–QG10 of the master document are an additional input (Section 2.4).
+ISO/IEC 25010 defines eight product quality characteristics in the 2011 edition (a ninth, *Safety*, was added in 2023, when *Usability* became *Interaction capability* and *Portability* became *Flexibility*). We examined every characteristic and sub-characteristic against the goal model quality goals, the stakeholder concerns and the use cases. The team rates relevance as **Critical**, **High**, **Medium** or **Not relevant**. Since v0.2 the quality goals QG1–QG10 of the master document are an additional input (Section 2.4).
 
 ### 2.1 Relevance assessment
 
 | Rank | Characteristic | Relevant sub-characteristics | Relevance | Justification | NFRs |
 |---|---|---|---|---|---|
-| 1 | **Security** | Confidentiality, integrity, non-repudiation, accountability, authenticity, resistance | **Critical** | The product handles voting choices and shareholder identity, and its value rests on trust. The PIBA names "Security & Auditability" as a core component and an *immutable audit trail* as a legal requirement. QG6 (Auditability), QG7 (Confidentiality) and QG8 (Security & Resistance to Unauthorized Actions) come from S01-C06, S02-C03, S06-C03, S07-C01, S08-C01. The conflicts *Auditability vs. Privacy* and *Operational Visibility vs. Confidentiality* must be resolved by measurable rules. | NFR-15 – NFR-24, NFR-42, NFR-43 |
-| 2 | **Functional suitability** | Functional correctness (completeness is covered by the functional requirements) | **Critical** | PIBA Benefits 3 and 4 and the product vision "Accuracy and Validity" (S09) require exact voting-power allocation and tallies. An error here misrepresents shareholders' influence and can invalidate a resolution (QG5, S07-C01). QG5 now also covers the exact published proposal content and its link to votes and results (CR-QG-001). | NFR-01 – NFR-04, NFR-41 |
+| 1 | **Security** | Confidentiality, integrity, non-repudiation, accountability, authenticity, resistance | **Critical** | The product handles voting choices and shareholder identity, and its value rests on trust. QG6 (Auditability), QG7 (Confidentiality) and QG8 (Security & Resistance to Unauthorized Actions) come from S01-C06, S02-C03, S06-C03, S07-C01, S08-C01. The conflicts *Auditability vs. Privacy* and *Operational Visibility vs. Confidentiality* must be resolved by measurable rules. | NFR-15 – NFR-24, NFR-42, NFR-43 |
+| 2 | **Functional suitability** | Functional correctness (completeness is covered by the functional requirements) | **Critical** | The product vision "Accuracy and Validity" (S09) requires exact voting-power allocation and tallies. An error here misrepresents shareholders' influence and can invalidate a resolution (QG5, S07-C01). QG5 now also covers the exact published proposal content and its link to votes and results (CR-QG-001). | NFR-01 – NFR-04, NFR-41 |
 | 3 | **Reliability** | Availability, fault tolerance, recoverability, faultlessness | **Critical** | Voting is bound to hard `Deadline`s; a failure during a voting window can deprive eligible shareholders of their rights (S10-C02, S01-C01). Votes must survive failures (S10 *Failure Handling & Recovery*). A vote must never be accepted without an audit entry (UC-01 7a, UC-02 10a). QG10 (Operational Resilience & Recoverability) adds that disruptions must be withstood and records kept consistent on recovery. | NFR-11 – NFR-14, NFR-45, NFR-46 |
 | 4 | **Interaction capability** (2011: Usability) | Learnability, operability, user error protection, inclusivity (accessibility), user assistance | **High** | Individual shareholders are non-expert, primary users (S01-C01, QG2, product vision "Ease"). Simplicity competes with institutional tooling (conflict S01 vs. S02). | NFR-27 – NFR-32 |
-| 5 | **Performance efficiency** | Time behaviour, capacity (resource utilisation) | **High** | Votes concentrate just before a `Deadline`, and revisions are allowed until then (QG1, PIBA Benefit 1). Proxy revocation must take effect immediately (S03-C03). Results must be final in time (QG3, S05-C04/C06). Operational efficiency (QG9) is a shared concern (S02-C04, S05-C01). | NFR-05 – NFR-10, NFR-44 |
-| 6 | **Maintainability** | Modularity, analysability, modifiability, testability | **High** | Voting rules differ by company and change with law and by-laws (PIBA Problem 3; goal-model assumption 5). Developers and product owners require testable, modifiable software (S10-C02, S09-C02). Sprint 2 produces the architecture, so structural qualities must be fixed now. | NFR-33 – NFR-36 |
+| 5 | **Performance efficiency** | Time behaviour, capacity (resource utilisation) | **High** | Votes concentrate just before a `Deadline`, and revisions are allowed until then (QG1). Proxy revocation must take effect immediately (S03-C03). Results must be final in time (QG3, S05-C04/C06). Operational efficiency (QG9) is a shared concern (S02-C04, S05-C01). | NFR-05 – NFR-10, NFR-44 |
+| 6 | **Maintainability** | Modularity, analysability, modifiability, testability | **High** | Voting rules differ by company and change with law and by-laws (goal-model assumption 5). Developers and product owners require testable, modifiable software (S10-C02, S09-C02). Sprint 2 produces the architecture, so structural qualities must be fixed now. | NFR-33 – NFR-36 |
 | 7 | **Compatibility** | Interoperability (co-existence: not relevant) | **Medium** | Entitlements derive from external share-registry data (S08-C01, resource R3.1). Shareholders use heterogeneous browsers and devices. No other system shares the platform's runtime environment. | NFR-25, NFR-26 |
 | 8 | **Flexibility** (2011: Portability) | Scalability, installability; adaptability is covered by NFR-33 | **Medium** | The platform must handle larger shareholder bases and be deployable repeatably (S09-C02 sustainability, S10-C02). Replaceability and hardware adaptability are not driving concerns. | NFR-37, NFR-38 |
 | — | **Safety** | – | **Not relevant** | GOSPL poses no risk to life, health or property. The harm of failure (disenfranchisement, wrong outcome) is a reliability and correctness matter. | – |
@@ -105,9 +105,6 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **QG9** Operational Efficiency | **New.** Minimise time, effort and repeated interactions for representatives, instructions and voting activities, including administrative work. Candidate measures: task completion time, number of interactions, workflow completion rate, number of separate submissions, error-recovery effort (CR-QG-004). | New NFR-44; NFR-10 and NFR-28 re-mapped. |
 | **QG10** Operational Resilience & Recoverability | **New.** Withstand disruptions, support controlled recovery, preserve consistent governance records and established rights. Candidate topics: detection and recovery time, preservation of accepted records, consistent recovery, completeness and confidentiality of evidence (CR-QG-005). | NFR-11 – NFR-14 re-mapped; new NFR-45 and NFR-46. |
 
-> [!NOTE]
-> The master document records the 96 contribution edges (HELP/HURT) of tasks to quality goals as qualitative hypotheses, "never demonstrated satisfaction". The coverage tables in Section 6 therefore state which NFRs *address* a goal, not that the goal is satisfied. The HURT contributions are taken over as trade-offs in Section 7. The master document also states that no measurable targets are established for QG9 and QG10 (OD-016): the thresholds in this file are team proposals (Section 8).
-
 ### 2.5 Mapping of ISO/IEC 25010 characteristics to Volere sections
 
 | ISO/IEC 25010 characteristic | Volere sections used |
@@ -133,7 +130,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 |---|---|---|---|
 | C-01 | No personal data may be sent to OpenRouter or other external AI services. | Sheet 1 Task 1, Sheet 2 Task 1 | NFR-24, NFR-39 |
 | C-02 | The team's OpenRouter budget is USD 20. | S01 *Extra information* (team statement) | NFR-40 |
-| C-03 | No technology and no architecture are prescribed; they are decided in Sprint 2. Requirements must not presuppose a solution. | PIBA *Action*; S10 | All |
+| C-03 | No technology and no architecture are prescribed; they are decided in Sprint 2. Requirements must not presuppose a solution. | S10 | All |
 | C-04 | The requirements specification is due on 11.12.2026; full-scale verification is limited to what the Sprint 3 prototype can show (see A8). | Sheet 2 | NFR-05, 09, 11, 37 |
 
 ### 3.2 Operating contexts
@@ -149,9 +146,6 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **OC-G** | Development and maintenance | Build, test, deployment and change of the software. |
 
 ### 3.3 Workload and environment assumptions (Volere 6b)
-
-> [!WARNING]
-> These are working assumptions of the team, not measured production data. They are the basis of all quantitative criteria and must be validated (Task 9). If an assumption changes, the affected NFRs must be revised (Task 10).
 
 | ID | Assumption | Value (design) | Used by |
 |---|---|---|---|
@@ -388,7 +382,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Requirement Type** | 12a Speed and Latency (ISO/IEC 25010: Performance efficiency) |
 | **Event/use case #'s** | UC-02 postconditions, 6b, R1, R2 |
 | **Description** | The system shall apply a `Proxy` revocation immediately and switch an active `Proxy` without a gap, and shall notify the affected parties promptly. |
-| **Rationale** | Real-time delegation is PIBA Benefit 2; a revoked Representative must not be able to act, and a switch must leave no gap in authority. |
+| **Rationale** | A revoked Representative must not be able to act, and a switch must leave no gap in authority. |
 | **Originator** | S03 Proxy Representatives |
 | **Fit Criterion** | (a) After the system confirms a revocation, 100 % of instructions from that `Representative` are rejected; propagation ≤ 1 s. (b) In ≥ 1,000 *Switch active proxy* operations: 0 intervals with no or with two Active `Proxy`s. (c) Notification sent to the other party within 60 s (p95) and 5 min (p99). |
 | **Operating context** *(extension)* | OC-A to OC-C; ≤ 5 changes/s (WA-08) |
@@ -463,7 +457,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | PIBA Benefit 3; G3, T3.3; UC-01 step 2; S01-C02, S07-C01; QG5. |
+| **Supporting Materials** | G3, T3.3; UC-01 step 2; S01-C02, S07-C01; QG5. |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-02 – Reproducible resolution outcomes
@@ -773,7 +767,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Must |
 | **Conflicts** | Delivery pressure (S09 vs. S10; Section 7) |
-| **Supporting Materials** | PIBA *Dynamic Rules & Weighting Engine*; S10 (*Modifiability*), S06-C02, S09-C02; QG4. |
+| **Supporting Materials** | S10 (*Modifiability*), S06-C02, S09-C02; QG4. |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-34 – Automated testability
@@ -806,14 +800,14 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Description** | The system shall be modular, with documented interface contracts. |
 | **Rationale** | Clear modules and contracts limit the impact of change and allow parallel work in Sprints 2 and 3. |
 | **Originator** | S09 Product Owners; S10 Developers |
-| **Fit Criterion** | 100 % of internal and external interfaces have a machine-readable contract (OpenAPI/AsyncAPI) covered by contract tests in CI. The architecture documentation maps the four PIBA components to modules. In a change-impact analysis of 3 sample changes (new voting condition, new tally rule, new notification type), each affects ≤ 1 component plus configuration. |
+| **Fit Criterion** | 100 % of internal and external interfaces have a machine-readable contract (OpenAPI/AsyncAPI) covered by contract tests in CI. In a change-impact analysis of 3 sample changes (new voting condition, new tally rule, new notification type), each affects ≤ 1 component plus configuration. |
 | **Operating context** *(extension)* | OC-G (Sprint 2 design review) |
 | **Verification** *(extension)* | *Inspection:* architecture and contract review. *Analysis:* change-impact analysis. |
 | **Customer Satisfaction** | 2 |
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | Delivery pressure (S09 vs. S10; Section 7) |
-| **Supporting Materials** | PIBA *Idea* and Sprint 2; S10 (*Modularity*, *Analysability*); S09-C02. |
+| **Supporting Materials** | S10 (*Modularity*, *Analysability*); S09-C02. |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 14b. Supportability Requirements
@@ -863,7 +857,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | NFR-27, NFR-28 (extra authentication step adds effort) |
-| **Supporting Materials** | PIBA *Identity & Delegation Gateway*; UC-01 1a, 5c; UC-02 7, 7a; T5.1; S01-C06, S02-C01; QG8. |
+| **Supporting Materials** | UC-01 1a, 5c; UC-02 7, 7a; T5.1; S01-C06, S02-C01; QG8. |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-16 – Role-based access control with least privilege
@@ -895,7 +889,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Event/use case #'s** | UC-02 R2, R3; UC-03 6a |
 | **Description** | The system shall authorize every protected state-changing operation against the authority in force when the operation is accepted, and shall re-evaluate affected permissions whenever relevant authority changes. |
 | **Rationale** | Authority can change at any moment; decisions must rest on the authority at acceptance, not at display. The historical access policy after revocation is open (OD-007, A13). |
-| **Originator** | Project team (PIBA, course constraints) |
+| **Originator** | Project team (course constraints) |
 | **Fit Criterion** | (a) In ≥ 1,000 test cases where authority is revoked, expired or restricted between display and submission, 100 % of the affected operations are rejected and leave the effective `Ballot` unchanged. (b) After an authority change is committed, the new decision applies to all subsequent requests within 1 s; 0 operations are accepted on cached or stale permissions. (c) After revocation a `Representative` can no longer submit instructions and sees only data from the period of validity (UC-03 6a); 0 cases in which an authority change grants access wider than the permission defined before the change. |
 | **Operating context** *(extension)* | OC-A to OC-C |
 | **Verification** *(extension)* | *Test:* concurrency and timing tests of authority change versus submission; access tests after revocation. |
@@ -1069,7 +1063,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | NFR-23 (erasure vs. immutability; resolved by pseudonymous references) |
-| **Supporting Materials** | PIBA *Security & Auditability*; T4.3; domain `AuditEntry`; S06-C03, S07-C01; QG6. |
+| **Supporting Materials** | T4.3; domain `AuditEntry`; S06-C03, S07-C01; QG6. |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-20 – Complete audit event content
@@ -1131,7 +1125,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | PIBA *Security*; S10 *Secure Development & Maintenance*, S01-C06; S09 trustworthiness; QG8. |
+| **Supporting Materials** | S10 *Secure Development & Maintenance*, S01-C06; S09 trustworthiness; QG8. |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ### 4.7 Cultural and Political Requirements (Volere 16)
