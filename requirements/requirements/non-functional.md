@@ -13,8 +13,7 @@
 [Domain model and glossary](../../models/domain-model/domain-model.md) ·
 [Use cases UC-01 – UC-03](../../models/use-case-model/use-case-model.md)
 
-> [!NOTE]
-> This file was drafted with AI assistance (see Sheet 2, Task 1). Every requirement, number and threshold must be reviewed and be justifiable by the team; thresholds marked as assumptions in Section 3 are not validated against real Kesko data. The AI usage is documented in `ai-usage/ai-usage-statement.md`.
+
 
 ---
 
