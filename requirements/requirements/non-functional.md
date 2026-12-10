@@ -52,7 +52,7 @@ Each requirement is written as one Volere requirements shell. The shell fields a
 | **Customer Dissatisfaction** | Degree of stakeholder unhappiness if the requirement is not part of the final product, scale 1 (hardly matters) to 5 (extremely displeased). |
 | **Priority** | MoSCoW rating of the value of the requirement (Section 1.4). |
 | **Conflicts** | Other requirements or stakeholder concerns that cannot be fully satisfied together with this one (see Section 7). |
-| **Supporting Materials** | Pointers to the artifacts from which the requirement is derived: stakeholder concerns `Sxx-Cyy`, quality goals `QG1`–`QG10` (master-document change requests `CR-QG-nnn`), goal-model elements `Gx`/`Tx.y` and use-case steps. |
+| **Supporting Materials** | Pointers to the artifacts from which the requirement is derived: stakeholder concerns `Sxx-Cyy`, quality goals `QG1`–`QG15` (master-document change requests `CR-QG-nnn`), goal-model elements `Gx`/`Tx.y` and use-case steps. |
 | **History** | Creation and change of the requirement. |
 
 ### 1.4 Conventions
@@ -67,7 +67,7 @@ Each requirement is written as one Volere requirements shell. The shell fields a
 
 ## 2. Selection of quality characteristics (ISO/IEC 25010)
 
-ISO/IEC 25010 defines eight product quality characteristics in the 2011 edition (a ninth, *Safety*, was added in 2023, when *Usability* became *Interaction capability* and *Portability* became *Flexibility*). We examined every characteristic and sub-characteristic against the goal model quality goals, the stakeholder concerns and the use cases. The team rates relevance as **Critical**, **High**, **Medium** or **Not relevant**. Since v0.2 the quality goals QG1–QG10 of the master document are an additional input (Section 2.4).
+ISO/IEC 25010 defines eight product quality characteristics in the 2011 edition (a ninth, *Safety*, was added in 2023, when *Usability* became *Interaction capability* and *Portability* became *Flexibility*). We examined every characteristic and sub-characteristic against the goal model quality goals, the stakeholder concerns and the use cases. The team rates relevance as **Critical**, **High**, **Medium** or **Not relevant**. Since v0.2 the quality goals QG1–QG10 of the master document are an additional input, extended with Round 2 quality goals QG11–QG15 (Section 2.4).
 
 ### 2.1 Relevance assessment
 
@@ -93,17 +93,22 @@ ISO/IEC 25010 defines eight product quality characteristics in the 2011 edition 
 
 Where requirements conflict, trade-offs are resolved in the order of the rank above. In particular, **security, correctness and reliability requirements marked *Must* shall not be weakened to gain delivery speed, features or convenience** (resolves S09 vs. S10, see Section 7).
 
-### 2.4 Quality goals QG1–QG10 (Master Architectural Change Document v0.1)
+### 2.4 Quality goals QG1–QG15 (Master Architectural Change Document v0.1 & Round 2)
 
-The goal model baseline contains QG1–QG7. The master document (sheet *05 Quality Goals*) requests the following changes, which affect this specification:
+The goal model baseline contains QG1–QG7. The master document (sheet *05 Quality Goals* and *01 - Master Register* Round 2) requests the following changes, which affect this specification:
 
 | Quality goal | Change requested in the master document | Consequence for the NFRs |
 |---|---|---|
 | **QG5** Voting Accuracy & Integrity | Name unchanged; scope extended to protect the exact published proposal content and to link proposals to votes and results (CR-QG-001). | New NFR-41; NFR-43 and NFR-46 also support QG5. |
 | **QG7** Confidentiality & Privacy | Scope extended to confidential, unpublished corporate information in addition to personal data (CR-QG-002). | New NFR-42; NFR-18 extended to consolidated views. |
-| **QG8** Security & Resistance to Unauthorized Actions | **New.** Resist unauthorized access, impersonation and manipulation. Authentication establishes identity, not authorization. Authorization is operation-specific and re-evaluated when authority changes and at acceptance of protected state-changing operations. Revocation ends future voting authority but does not automatically grant or remove historical viewing permissions. No personal data to OpenRouter (CR-QG-003). | Security NFRs re-mapped from QG7 to QG8; new NFR-43; NFR-16, NFR-20 amended. |
-| **QG9** Operational Efficiency | **New.** Minimise time, effort and repeated interactions for representatives, instructions and voting activities, including administrative work. Candidate measures: task completion time, number of interactions, workflow completion rate, number of separate submissions, error-recovery effort (CR-QG-004). | New NFR-44; NFR-10 and NFR-28 re-mapped. |
-| **QG10** Operational Resilience & Recoverability | **New.** Withstand disruptions, support controlled recovery, preserve consistent governance records and established rights. Candidate topics: detection and recovery time, preservation of accepted records, consistent recovery, completeness and confidentiality of evidence (CR-QG-005). | NFR-11 – NFR-14 re-mapped; new NFR-45 and NFR-46. |
+| **QG8** Security & Resistance to Unauthorized Actions | **New (v0.1).** Resist unauthorized access, impersonation and manipulation. Authentication establishes identity, not authorization. Authorization is operation-specific and re-evaluated when authority changes and at acceptance of protected state-changing operations. Revocation ends future voting authority but does not automatically grant or remove historical viewing permissions. No personal data to OpenRouter (CR-QG-003). | Security NFRs re-mapped from QG7 to QG8; new NFR-43; NFR-16, NFR-20 amended. |
+| **QG9** Operational Efficiency | **New (v0.1).** Minimise time, effort and repeated interactions for representatives, instructions and voting activities, including administrative work. Candidate measures: task completion time, number of interactions, workflow completion rate, number of separate submissions, error-recovery effort (CR-QG-004). | New NFR-44; NFR-10 and NFR-28 re-mapped. |
+| **QG10** Operational Resilience & Recoverability | **New (v0.1); materially revised (Round 2 / v0.2).** Withstand disruptions, support controlled recovery, preserve consistent governance records and established rights. Candidate topics: detection and recovery time, preservation of accepted records, consistent recovery, completeness and confidentiality of evidence. Round 2 extends scope under S10-C02 to dependable active-period operation and safe recovery preserving authority evidence (CR-QG-005). | NFR-11 – NFR-14 re-mapped; new NFR-45 and NFR-46. Round 2 additive mappings: NFR-19, NFR-20, NFR-43. |
+| **QG11** Timely and Up-to-Date Shareholder Information | **Newly introduced (Round 2).** Timely, validated, and up-to-date shareholder and holding information from external registries (S08-C01; CR-QG-102). | Mapped to existing NFR-01, NFR-14, NFR-17, NFR-25. *(Note: ongoing discrepancy reconciliation freshness for T3.6/UC-53 is not yet covered by an existing NFR.)* |
+| **QG12** Maintainability & Adaptability | **Newly introduced (Round 2).** Modularity, configurability, diagnosability, and adaptability to changing governance rules and environments (S09-C02, S10-C02; CR-QG-103). | Mapped to existing NFR-26, NFR-33, NFR-34, NFR-35, NFR-36, NFR-38. |
+| **QG13** Economic Sustainability | **Newly introduced (Round 2).** Sustainable resource usage and cost control; not an ISO/IEC 25010 characteristic, so only software resource-use and budget constraints map to NFRs (S09-C02; CR-QG-104). | Mapped to existing NFR-09, NFR-37, NFR-40. |
+| **QG14** Software Testability | **Newly introduced (Round 2).** Automated verification, contract testing, and synthetic-only test data preserving production confidentiality (S10-C02; CR-QG-105). | Mapped to existing NFR-24, NFR-34, NFR-36. |
+| **QG15** Runtime Performance Efficiency | **Newly introduced (Round 2).** Runtime latency, throughput, peak capacity, and scaling efficiency without weakening correctness or security (S10-C02; CR-QG-106). | Mapped to existing NFR-05, NFR-06, NFR-07, NFR-08, NFR-09, NFR-10, NFR-37, NFR-44. |
 
 ### 2.5 Mapping of ISO/IEC 25010 characteristics to Volere sections
 
@@ -239,7 +244,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | NFR-18, NFR-42 (efficiency vs. confidentiality) |
-| **Supporting Materials** | S02-C04, S05-C01, S03-C01, S04-C01; T1.3, T1.5, T1.6, T2.5, T6.2, T7.2, T7.3; CR-QG-004; QG9 (candidate measures of the master document: task time, interactions, completion rate, separate submissions, error-recovery effort). |
+| **Supporting Materials** | S02-C04, S05-C01, S03-C01, S04-C01; T1.3, T1.5, T1.6, T2.5, T6.2, T7.2, T7.3; CR-QG-004; QG9 (candidate measures of the master document: task time, interactions, completion rate, separate submissions, error-recovery effort); QG15 (CR-QG-106). |
 | **History** | Created 2026-12-10 (v0.2) from the quality goals of the master document; converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 11b. Personalization and Internationalization Requirements
@@ -351,7 +356,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | G1.1, T1.1a; S01-C01, S02-C04; QG1. |
+| **Supporting Materials** | G1.1, T1.1a; S01-C01, S02-C04; QG1; QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-06 – Ballot opening response time
@@ -371,7 +376,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | None identified |
-| **Supporting Materials** | UC-01 steps 1–2; S01-C01; QG2. |
+| **Supporting Materials** | UC-01 steps 1–2; S01-C01; QG2; QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-07 – Immediate proxy revocation and gap-free proxy switch
@@ -391,7 +396,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | NFR-03, NFR-08 (late revocations vs. timely finalization; Section 7) |
-| **Supporting Materials** | G2, T2.1–T2.4; UC-02 postconditions, 6b, R1, R2; S03-C03; QG1, QG8 (revocation ends future voting authority; see NFR-43). |
+| **Supporting Materials** | G2, T2.1–T2.4; UC-02 postconditions, 6b, R1, R2; S03-C03; QG1, QG8 (revocation ends future voting authority; see NFR-43); QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-08 – Timely result availability
@@ -411,7 +416,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Should |
 | **Conflicts** | NFR-21 (thorough verification vs. timely publication), NFR-45, NFR-46 (exceptions delay results) |
-| **Supporting Materials** | QG3; S05-C04, S05-C06; UC-03. |
+| **Supporting Materials** | QG3; S05-C04, S05-C06; UC-03; QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-10 – Bulk and split submission throughput
@@ -431,7 +436,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | NFR-28 (institutional tools vs. simplicity) |
-| **Supporting Materials** | T1.1b, T1.3; S02-C02, S02-C04; QG1, QG9. |
+| **Supporting Materials** | T1.1b, T1.3; S02-C02, S02-C04; QG1, QG9; QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 12b. Safety-Critical Requirements
@@ -457,7 +462,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | G3, T3.3; UC-01 step 2; S01-C02, S07-C01; QG5. |
+| **Supporting Materials** | G3, T3.3; UC-01 step 2; S01-C02, S07-C01; QG5; QG11 (CR-QG-102). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-02 – Reproducible resolution outcomes
@@ -581,7 +586,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | None identified |
-| **Supporting Materials** | UC-01 2b; R3.1, T3.1; S08-C01; QG1, QG10. |
+| **Supporting Materials** | UC-01 2b; R3.1, T3.1; S08-C01; QG1, QG10; QG11 (CR-QG-102). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-45 – Disruption detection and exception visibility
@@ -643,7 +648,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | Infrastructure cost vs. S09-C02 sustainability |
-| **Supporting Materials** | S02-C04, S10-C02; QG1, QG10. |
+| **Supporting Materials** | S02-C04, S10-C02; QG1, QG10; QG13 (CR-QG-104), QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 12g. Scalability or Extensibility Requirements
@@ -665,7 +670,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 2 |
 | **Priority** | Should |
 | **Conflicts** | Infrastructure cost vs. S09-C02 sustainability |
-| **Supporting Materials** | WA-01; S09-C02 (sustainability); S10-C02. |
+| **Supporting Materials** | WA-01; S09-C02 (sustainability); S10-C02; QG13 (CR-QG-104), QG15 (CR-QG-106). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 12h. Longevity Requirements
@@ -697,7 +702,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Should |
 | **Conflicts** | None identified |
-| **Supporting Materials** | R3.1, T3.1; S08-C01, S05-C03; QG5. |
+| **Supporting Materials** | R3.1, T3.1; S08-C01, S05-C03; QG5; QG11 (CR-QG-102). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-26 – Browser and device compatibility
@@ -717,7 +722,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | S01-C01 (accessible participation); S09 (accessible to intended users); QG2. |
+| **Supporting Materials** | S01-C01 (accessible participation); S09 (accessible to intended users); QG2; QG12 (CR-QG-103). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 13c. Productization Requirements
@@ -739,7 +744,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | NFR-11 (release freeze in voting windows) |
-| **Supporting Materials** | S10-C02, S09-C02; QG4. |
+| **Supporting Materials** | S10-C02, S09-C02; QG4; QG12 (CR-QG-103). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 13d. Release Requirements
@@ -767,7 +772,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Must |
 | **Conflicts** | Delivery pressure (S09 vs. S10; Section 7) |
-| **Supporting Materials** | S10 (*Modifiability*), S06-C02, S09-C02; QG4. |
+| **Supporting Materials** | S10 (*Modifiability*), S06-C02, S09-C02; QG4; QG12 (CR-QG-103). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-34 – Automated testability
@@ -787,7 +792,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | Delivery pressure (S09 vs. S10; Section 7) |
-| **Supporting Materials** | S10 (*Software Testability*), S07-C01; G4. |
+| **Supporting Materials** | S10 (*Software Testability*), S07-C01; G4; QG12 (CR-QG-103), QG14 (CR-QG-105). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-36 – Modularity and interface contracts
@@ -807,7 +812,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | Delivery pressure (S09 vs. S10; Section 7) |
-| **Supporting Materials** | S10 (*Modularity*, *Analysability*); S09-C02. |
+| **Supporting Materials** | S10 (*Modularity*, *Analysability*); S09-C02; QG12 (CR-QG-103), QG14 (CR-QG-105). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 14b. Supportability Requirements
@@ -829,7 +834,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Should |
 | **Conflicts** | NFR-18, NFR-23 (diagnostics vs. confidentiality and privacy) |
-| **Supporting Materials** | S10-C02 (*Monitoring & Diagnostics*), S01-C06, S05-C05; QG7, QG10. |
+| **Supporting Materials** | S10-C02 (*Monitoring & Diagnostics*), S01-C06, S05-C05; QG7, QG10; QG12 (CR-QG-103). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 14c. Adaptability Requirements
@@ -897,7 +902,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | T2.2, T2.4, T5.2; UC-02 R2, R3; UC-03 6a; CR-QG-003; QG8, QG4, QG5. |
+| **Supporting Materials** | T2.2, T2.4, T5.2; UC-02 R2, R3; UC-03 6a; CR-QG-003; QG8, QG4, QG5; QG10 (CR-QG-005 v0.2). |
 | **History** | Created 2026-12-10 (v0.2) from the quality goals of the master document; converted to Volere shell 2026-12-10 (v0.3). |
 
 #### 15b. Integrity Requirements
@@ -981,7 +986,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | None identified |
-| **Supporting Materials** | S01-C06, S08-C01 ("securely communicated"); QG7, QG8. |
+| **Supporting Materials** | S01-C06, S08-C01 ("securely communicated"); QG7, QG8; QG11 (CR-QG-102). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-18 – Confidentiality of votes and provisional results
@@ -1021,7 +1026,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | NFR-39 (limits the usefulness of the AI assistant) |
-| **Supporting Materials** | Course constraint (Sheet 1 Task 1, Sheet 2 Task 1); S01 *Extra information*, S06 *AI-related considerations*, S09; QG8 (CR-QG-003: no personal data to OpenRouter). |
+| **Supporting Materials** | Course constraint (Sheet 1 Task 1, Sheet 2 Task 1); S01 *Extra information*, S06 *AI-related considerations*, S09; QG8 (CR-QG-003: no personal data to OpenRouter); QG14 (CR-QG-105). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-42 – Confidentiality of unpublished proposals
@@ -1063,7 +1068,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 5 |
 | **Priority** | Must |
 | **Conflicts** | NFR-23 (erasure vs. immutability; resolved by pseudonymous references) |
-| **Supporting Materials** | T4.3; domain `AuditEntry`; S06-C03, S07-C01; QG6. |
+| **Supporting Materials** | T4.3; domain `AuditEntry`; S06-C03, S07-C01; QG6; QG10 (CR-QG-005 v0.2). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-20 – Complete audit event content
@@ -1083,7 +1088,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 4 |
 | **Priority** | Must |
 | **Conflicts** | NFR-23 (event detail vs. data minimisation) |
-| **Supporting Materials** | UC-01 postconditions; UC-02 postconditions, R3; T4.3; S02-C03; QG6, QG8. |
+| **Supporting Materials** | UC-01 postconditions; UC-02 postconditions, R3; T4.3; S02-C03; QG6, QG8; QG10 (CR-QG-005 v0.2). |
 | **History** | Created 2026-12-09 (v0.1); amended 2026-12-10 (v0.2); converted to Volere shell 2026-12-10 (v0.3). |
 
 ##### NFR-21 – Evidence export for verification
@@ -1187,7 +1192,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 | **Customer Dissatisfaction** | 3 |
 | **Priority** | Could |
 | **Conflicts** | NFR-39 (AI quality vs. cost) |
-| **Supporting Materials** | Course constraint (USD 20 OpenRouter credit); S09-C02. |
+| **Supporting Materials** | Course constraint (USD 20 OpenRouter credit); S09-C02; QG13 (CR-QG-104). |
 | **History** | Created 2026-12-09 (v0.1); converted to Volere shell 2026-12-10 (v0.3). |
 
 ---
@@ -1249,7 +1254,7 @@ The goal model baseline contains QG1–QG7. The master document (sheet *05 Quali
 
 ## 6. Coverage of quality goals and stakeholder concerns
 
-### 6.1 Quality goals QG1–QG10
+### 6.1 Quality goals QG1–QG15
 
 NFRs listed *address* the goal; the master document treats these relationships as qualitative hypotheses, not as demonstrated satisfaction.
 
@@ -1264,7 +1269,12 @@ NFRs listed *address* the goal; the master document treats these relationships a
 | QG7 | Confidentiality & Privacy (incl. unpublished corporate information) | NFR-15 – 18, 23, 24, 35, 42, 45 |
 | QG8 | Security & Resistance to Unauthorized Actions | NFR-15, 16, 17, 20, 22, 24, 42, 43 (supported by NFR-07, 23) |
 | QG9 | Operational Efficiency | NFR-10, 28, 44 |
-| QG10 | Operational Resilience & Recoverability | NFR-09, 11 – 14, 35, 45, 46 |
+| QG10 | Operational Resilience & Recoverability (incl. v0.2 authority-evidence preservation) | NFR-09, 11 – 14, 19, 20, 35, 43, 45, 46 |
+| QG11 | Timely and Up-to-Date Shareholder Information | NFR-01, 14, 17, 25 |
+| QG12 | Maintainability & Adaptability | NFR-26, 33 – 36, 38 |
+| QG13 | Economic Sustainability (software resource-use and budget aspects) | NFR-09, 37, 40 |
+| QG14 | Software Testability | NFR-24, 34, 36 |
+| QG15 | Runtime Performance Efficiency | NFR-05 – 10, 37, 44 |
 
 ### 6.2 Main stakeholder concerns
 
