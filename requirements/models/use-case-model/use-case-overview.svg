@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrowOpen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">GOSPL System-Wide UML Use Case Diagram</text>
+  <text x="560" y="55" text-anchor="middle" font-size="12.5" fill="#475569">Volere Sections 7 &amp; 8 — Task 6 Deliverable (System Boundary, Actors &amp; Core Use Cases)</text>
+
+  <!-- System Boundary Box -->
+  <rect x="240" y="76" width="640" height="610" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.2"/>
+  <text x="560" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F172A">«system» GOSPL Shareholder Governance Platform</text>
+  <line x1="240" y1="114" x2="880" y2="114" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- LEFT ACTORS (Stick figures) -->
+  <!-- Actor 1: Shareholder (S01 / S02) -->
+  <g transform="translate(95, 195)">
+    <circle cx="0" cy="-28" r="13" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="0" y1="-15" x2="0" y2="18" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="0" y1="18" x2="-15" y2="42" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="0" y1="18" x2="15" y2="42" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="0" y="60" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">Shareholder</text>
+    <text x="0" y="75" text-anchor="middle" font-size="10.5" fill="#475569">(Individual S01 /</text>
+    <text x="0" y="88" text-anchor="middle" font-size="10.5" fill="#475569">Institutional S02)</text>
+  </g>
+
+  <!-- Actor 2: Proxy Representative (S03) -->
+  <g transform="translate(95, 445)">
+    <circle cx="0" cy="-28" r="13" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="0" y1="-15" x2="0" y2="18" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="0" y1="18" x2="-15" y2="42" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="0" y1="18" x2="15" y2="42" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="0" y="60" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">Representative</text>
+    <text x="0" y="75" text-anchor="middle" font-size="10.5" fill="#475569">(Proxy Holder S03)</text>
+  </g>
+
+  <!-- RIGHT ACTORS -->
+  <!-- Actor 3: Board of Directors (S04) -->
+  <g transform="translate(1015, 175)">
+    <circle cx="0" cy="-24" r="12" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="0" y1="-12" x2="0" y2="16" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="0" y1="16" x2="-13" y2="36" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="0" y1="16" x2="13" y2="36" stroke="#B91C1C" stroke-width="2"/>
+    <text x="0" y="53" text-anchor="middle" font-size="12" font-weight="bold" fill="#7F1D1D">Board of Directors</text>
+    <text x="0" y="67" text-anchor="middle" font-size="10.5" fill="#475569">(S04)</text>
+  </g>
+
+  <!-- Actor 4: AGM Administrator & Compliance (S05 / S06) -->
+  <g transform="translate(1015, 360)">
+    <circle cx="0" cy="-24" r="12" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="0" y1="-12" x2="0" y2="16" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="0" y1="16" x2="-13" y2="36" stroke="#B91C1C" stroke-width="2"/>
+    <line x1="0" y1="16" x2="13" y2="36" stroke="#B91C1C" stroke-width="2"/>
+    <text x="0" y="53" text-anchor="middle" font-size="12" font-weight="bold" fill="#7F1D1D">AGM Administrator</text>
+    <text x="0" y="67" text-anchor="middle" font-size="10.5" fill="#475569">&amp; Legal/Compliance (S05/S06)</text>
+  </g>
+
+  <!-- Actor 5: Vote Scrutineer (S07) -->
+  <g transform="translate(1015, 530)">
+    <circle cx="0" cy="-24" r="12" fill="#FEFCE8" stroke="#A16207" stroke-width="2"/>
+    <line x1="0" y1="-12" x2="0" y2="16" stroke="#A16207" stroke-width="2"/>
+    <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#A16207" stroke-width="2"/>
+    <line x1="0" y1="16" x2="-13" y2="36" stroke="#A16207" stroke-width="2"/>
+    <line x1="0" y1="16" x2="13" y2="36" stroke="#A16207" stroke-width="2"/>
+    <text x="0" y="53" text-anchor="middle" font-size="12" font-weight="bold" fill="#713F12">Vote Scrutineer</text>
+    <text x="0" y="67" text-anchor="middle" font-size="10.5" fill="#475569">(S07)</text>
+  </g>
+
+  <!-- Actor 6: External Share Registry (S08) -->
+  <rect x="945" y="622" width="145" height="50" rx="5" fill="#F1F5F9" stroke="#334155" stroke-width="1.8"/>
+  <text x="1017" y="643" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«external system»</text>
+  <text x="1017" y="660" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F172A">Share Registry (S08)</text>
+
+  <!-- MAIN USE CASE ELLIPSES (Left-Center inside System) -->
+  <!-- UC-01 -->
+  <ellipse cx="410" cy="195" rx="122" ry="42" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="410" y="191" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">UC-01: Cast or Revise</text>
+  <text x="410" y="209" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Vote (Single / Bulk)</text>
+
+  <!-- UC-02 -->
+  <ellipse cx="410" cy="365" rx="122" ry="42" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="410" y="361" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">UC-02: Delegate or</text>
+  <text x="410" y="379" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Revoke Proxy</text>
+
+  <!-- UC-03 -->
+  <ellipse cx="410" cy="540" rx="122" ry="42" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="410" y="536" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">UC-03: View &amp; Validate</text>
+  <text x="410" y="554" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Voting Results</text>
+
+  <!-- INCLUDED / EXTENDED & GOVERNANCE USE CASES (Right-Center inside System) -->
+  <!-- Exercise Veto (extends UC-01) -->
+  <ellipse cx="735" cy="155" rx="108" ry="30" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="735" y="152" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">Exercise Veto</text>
+  <text x="735" y="167" text-anchor="middle" font-size="10" fill="#78350F">(VetoRight holders)</text>
+
+  <!-- Calculate Voting Power (included by UC-01) -->
+  <ellipse cx="735" cy="235" rx="112" ry="30" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.7"/>
+  <text x="735" y="232" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#075985">Calculate Voting Power</text>
+  <text x="735" y="247" text-anchor="middle" font-size="10" fill="#0369A1">(Record-Date Snapshot)</text>
+
+  <!-- Authenticate & Authorize (included by UC-01, UC-02, UC-03) -->
+  <ellipse cx="735" cy="325" rx="112" ry="30" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.7"/>
+  <text x="735" y="322" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#075985">Authenticate &amp; Enforce</text>
+  <text x="735" y="337" text-anchor="middle" font-size="10" fill="#0369A1">Access Permissions</text>
+
+  <!-- Validate Eligibility & Accept Proxy (included by UC-02) -->
+  <ellipse cx="735" cy="408" rx="115" ry="30" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.7"/>
+  <text x="735" y="405" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#075985">Validate Eligibility &amp;</text>
+  <text x="735" y="420" text-anchor="middle" font-size="10" fill="#0369A1">Accept / Decline Proxy</text>
+
+  <!-- Switch Active Proxy (extends UC-02) -->
+  <ellipse cx="735" cy="485" rx="108" ry="28" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="735" y="489" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">Switch Active Proxy</text>
+
+  <!-- Governance Prep, Rules & Scrutiny (G6/G7/G4) -->
+  <ellipse cx="735" cy="568" rx="122" ry="34" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.7"/>
+  <text x="735" y="564" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#831843">Manage Proposals, Rules,</text>
+  <text x="735" y="580" text-anchor="middle" font-size="11" font-weight="bold" fill="#831843">Sessions &amp; Tally Scrutiny</text>
+
+  <!-- Import Record-Date Snapshot (G3/R3.1) -->
+  <ellipse cx="735" cy="645" rx="118" ry="28" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="735" y="649" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532D">Import &amp; Validate Snapshot</text>
+
+  <!-- ACTOR ASSOCIATION LINES -->
+  <!-- Shareholder -> UC-01, UC-02, UC-03 -->
+  <line x1="125" y1="195" x2="288" y2="195" stroke="#1E293B" stroke-width="1.8"/>
+  <line x1="125" y1="210" x2="294" y2="350" stroke="#1E293B" stroke-width="1.8"/>
+  <line x1="120" y1="225" x2="296" y2="522" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Representative -> UC-01, UC-02, UC-03 -->
+  <line x1="125" y1="430" x2="298" y2="215" stroke="#1E293B" stroke-width="1.6"/>
+  <line x1="125" y1="440" x2="294" y2="375" stroke="#1E293B" stroke-width="1.8"/>
+  <line x1="125" y1="455" x2="292" y2="535" stroke="#1E293B" stroke-width="1.8"/>
+
+  <!-- Board of Directors -> UC-03 & Governance Prep -->
+  <path d="M 990 190 L 905 190 L 905 524 L 526 524" fill="none" stroke="#991B1B" stroke-width="1.5"/>
+  <line x1="990" y1="205" x2="842" y2="552" stroke="#991B1B" stroke-width="1.6"/>
+
+  <!-- AGM Admin & Legal -> UC-03, Governance Prep, Import Snapshot -->
+  <path d="M 985 365 L 916 365 L 916 534 L 532 534" fill="none" stroke="#991B1B" stroke-width="1.5"/>
+  <line x1="985" y1="378" x2="848" y2="558" stroke="#991B1B" stroke-width="1.8"/>
+  <line x1="985" y1="392" x2="845" y2="635" stroke="#15803D" stroke-width="1.5"/>
+
+  <!-- Vote Scrutineer -> Governance Scrutiny & UC-03 -->
+  <line x1="990" y1="535" x2="857" y2="565" stroke="#A16207" stroke-width="1.8"/>
+
+  <!-- Share Registry -> Import Snapshot -->
+  <line x1="945" y1="646" x2="853" y2="646" stroke="#15803D" stroke-width="1.8"/>
+
+  <!-- INCLUDE & EXTEND DASHED ARROWS -->
+  <!-- Exercise Veto -extend-> UC-01 -->
+  <line x1="627" y1="162" x2="531" y2="180" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="580" y="164" text-anchor="middle" font-size="10" font-style="italic" fill="#92400E">«extend»</text>
+
+  <!-- UC-01 -include-> Calculate Voting Power -->
+  <line x1="528" y1="208" x2="623" y2="226" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="578" y="212" text-anchor="middle" font-size="10" font-style="italic" fill="#0369A1">«include»</text>
+
+  <!-- UC-01 -include-> Authenticate -->
+  <line x1="498" y1="226" x2="646" y2="306" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="582" y="264" text-anchor="middle" font-size="10" font-style="italic" fill="#0369A1">«include»</text>
+
+  <!-- UC-02 -include-> Authenticate -->
+  <line x1="530" y1="352" x2="625" y2="336" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="577" y="339" text-anchor="middle" font-size="10" font-style="italic" fill="#0369A1">«include»</text>
+
+  <!-- UC-02 -include-> Validate Eligibility & Accept -->
+  <line x1="528" y1="380" x2="621" y2="398" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="578" y="384" text-anchor="middle" font-size="10" font-style="italic" fill="#0369A1">«include»</text>
+
+  <!-- Switch Active Proxy -extend-> UC-02 -->
+  <line x1="636" y1="472" x2="505" y2="396" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="575" y="446" text-anchor="middle" font-size="10" font-style="italic" fill="#92400E">«extend»</text>
+
+  <!-- UC-03 -include-> Authenticate -->
+  <line x1="495" y1="510" x2="665" y2="351" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowOpen)"/>
+  <text x="598" y="422" text-anchor="middle" font-size="10" font-style="italic" fill="#0369A1">«include»</text>
+</svg>
