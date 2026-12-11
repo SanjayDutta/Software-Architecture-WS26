@@ -37,17 +37,18 @@ requirements/
 │   └── requirements-sources.md                        # Task 3: Non-stakeholder sources (SRD II, EU 2018/1212, GDPR, standards)
 ├── models/
 │   ├── domain-model/
-│   │   ├── domain-model.md                            # Task 4: Conceptual UML class diagram, invariants & 25-term glossary
+│   │   ├── domain-model.md                            # Task 4: Conceptual UML class diagram, invariants & 50 domain classes (DM-*)
 │   │   ├── domain-model.drawio                        # Task 4: Editable Draw.io source of the Domain Model
 │   │   ├── domain-model.pdf                           # Task 4: Exported PDF of the Conceptual UML Class Diagram
 │   │   └── domain-model.png                           # Task 4: Rendered PNG of the Conceptual UML Class Diagram
 │   ├── goal-model/
-│   │   ├── goal-model.md                              # Task 5: iStar 2.0 Goal Model specification (G0–G7, 55 tasks, QG1–QG15)
+│   │   ├── goal-model.md                              # Task 5: iStar 2.0 Goal Model specification (G0–G7, 55+ tasks, QG1–QG15)
 │   │   ├── goal-model.txt                             # Task 5: Editable piStar v2.1.0 JSON source model
 │   │   ├── goal-model.pdf                             # Task 5: Exported PDF of the Goal Model diagram
 │   │   └── goal-model.png                             # Task 5: Rendered PNG of the Goal Model diagram
 │   └── use-case-model/
 │       ├── use-case-diagram.md                        # Task 6: System boundary, actor mapping & UML Use Case diagrams
+│       ├── extended-use-case-catalog.md               # Task 6: Extended Use Case Catalog (UC-01–UC-61)
 │       ├── use-case-overview.svg                      # Task 6: Editable vector source of system-wide UML Use Case diagram
 │       ├── use-case-diagram.pdf                       # Task 6: Exported PDF of system-wide UML Use Case diagram
 │       ├── use-case-1-voting.{drawio,png,pdf}         # Task 6: Editable source & exports for UC-01 UML diagram
@@ -58,7 +59,7 @@ requirements/
 │   ├── use-case-specification-2.md                    # Task 6: Detailed textual spec for UC-02 (Delegate or Revoke Proxy)
 │   └── use-case-specification-3.md                    # Task 6: Detailed textual spec for UC-03 (View & Validate Voting Results)
 ├── requirements/
-│   ├── functional.md                                  # Task 7: Volere Functional Requirements register & atomic shells (FR-001–FR-030)
+│   ├── functional.md                                  # Task 7: Volere Functional Requirements catalogue & shells (FR-001–FR-184)
 │   └── non-functional.md                              # Task 8: ISO/IEC 25010 justification & Volere NFR snow cards (NFR-01–NFR-46)
 ├── validation/
 │   └── verification-validation-report.md              # Task 9: V&V checks, primary sources, findings (VV-01–VV-10) & assumptions (A1–A19)
@@ -81,8 +82,8 @@ All artifacts use a consistent cross-referencing scheme:
 | `RS-01` – `RS-05`, `STD-01` – `STD-03`, `PRJ-01` | Non-stakeholder legal, technical, domain, and project sources | [`sources/requirements-sources.md`](./sources/requirements-sources.md) |
 | `G0` – `G7`, `G1.1` – `G1.2`, `T1.1a` – `T7.16`, `R3.1` | Functional goals, sub-goals, operationalizing tasks, and external resource | [`models/goal-model/goal-model.md`](./models/goal-model/goal-model.md) |
 | `QG1` – `QG15` | Quality goals (softgoals) mapped to ISO/IEC 25010 | [`models/goal-model/goal-model.md`](./models/goal-model/goal-model.md) & [`requirements/non-functional.md`](./requirements/non-functional.md) |
-| `UC-01` – `UC-03` *(+ `UC-04` – `UC-55`)* | Main detailed UML use cases *(+ extended task decomposition catalog)* | [`models/use-case-model/use-case-diagram.md`](./models/use-case-model/use-case-diagram.md) & [`use-cases/`](./use-cases/) |
-| `FR-001` – `FR-030` | Atomic Volere functional requirements | [`requirements/functional.md`](./requirements/functional.md) |
+| `UC-01` – `UC-03` *(+ `UC-04` – `UC-61`)* | Main detailed UML use cases *(+ extended task decomposition catalog)* | [`models/use-case-model/use-case-diagram.md`](./models/use-case-model/use-case-diagram.md), [`extended-use-case-catalog.md`](./models/use-case-model/extended-use-case-catalog.md) & [`use-cases/`](./use-cases/) |
+| `FR-001` – `FR-184` | Atomic Volere functional requirements (`21` capability groups `FC-01`–`FC-21`) | [`requirements/functional.md`](./requirements/functional.md) |
 | `NFR-01` – `NFR-46` | Atomic Volere non-functional requirements (`26 Must`, `18 Should`, `2 Could`) | [`requirements/non-functional.md`](./requirements/non-functional.md) |
 | `C-01` – `C-04` / `OC-A` – `OC-G` / `WA-01` – `WA-12` | Mandated constraints, operating contexts, and workload assumptions | [`requirements/non-functional.md`](./requirements/non-functional.md) |
 | `VV-01` – `VV-10` / `A1` – `A19` / `OD-*` | V&V findings, quarantined working assumptions, and open governance decisions | [`validation/verification-validation-report.md`](./validation/verification-validation-report.md) |
@@ -93,7 +94,7 @@ All artifacts use a consistent cross-referencing scheme:
 
 1. **Start with the Consolidated Specification:** Open [`requirements-specification.pdf`](./requirements-specification.pdf) (or [`requirements-specification.md`](./requirements-specification.md)) for an end-to-end Volere synthesis of all tasks.
 2. **Drill Down into Full Atomic Requirement Snow Cards:**
-   * For complete 17-field Volere functional requirement shells, open [`requirements/functional.md`](./requirements/functional.md).
+   * For complete 13-field Volere functional requirement shells (`FR-001`–`FR-184`), open [`requirements/functional.md`](./requirements/functional.md).
    * For complete 16-field Volere non-functional snow cards (including Customer Satisfaction/Dissatisfaction scores and full ISO/IEC 25010 / Volere §§10–17 mapping), open [`requirements/non-functional.md`](./requirements/non-functional.md).
 3. **Inspect or Edit Graphical Models (`models/`):**
    * **Domain Model (`models/domain-model/`):** Open `domain-model.drawio` in [app.diagrams.net](https://app.diagrams.net/) or the IDE Draw.io extension, or view [`domain-model.pdf`](./models/domain-model/domain-model.pdf).

@@ -4,7 +4,8 @@
 **Specification Style:** [Volere](https://www.volere.org/templates/) Requirements Shell (Section 7 *Relevant Facts & Assumptions* / Data Dictionary) with verifiable *fit criteria*  
 **Modeling Notation:** UML 2.5 Class Diagram (conceptual domain model)  
 **Source of Truth:** `MASTER-ARCHITECTURAL-CHANGES.xlsx`, sheets **07 (Domain Model)** and **08 (Domain Relationships)**  
-**Rendered Diagram:** [`domain-model.png`](./domain-model.png)  
+**Editable Source File:** [`domain-model.drawio`](./domain-model.drawio)  
+**Rendered & Exported Diagrams:** [`domain-model.png`](./domain-model.png) · [`domain-model.pdf`](./domain-model.pdf)  
 
 ---
 

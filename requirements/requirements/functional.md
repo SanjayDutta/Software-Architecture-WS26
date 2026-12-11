@@ -10,7 +10,7 @@
 
 ## Scope and source basis
 
-Selected requirements for S01, S02 and S03, not an exhaustive catalogue. Primary source: uploaded data.zip canonical nodes and edges; supplementary S02-C04, S03-C01 and S03-C02 review/traceability documents. Snapshot contains 22 use cases and 24 tasks; later review artifacts are not yet canonical. Requirements marked Review-derived require reconciliation before import. All requirements are authored drafts, not validated legal obligations. Adapted Volere atomic shell; satisfaction ratings not elicited; priorities proposed Must for selected behaviours, conditional on applicable rules. No formal NFRs or verification nodes.
+This document specifies the consolidated catalogue of **184 functional requirements (`FR-001`–`FR-184`)** across **21 functional capability groups (`FC-01`–`FC-21`)** for the GOSPL Shareholder Governance Platform. Requirements are derived systematically from stakeholder concerns (`S01`–`S10`), regulatory obligations (`RS-02`–`RS-04`), the iStar 2.0 Goal Model (`G0`–`G7`, `56` operational tasks), the 50-class Conceptual Domain Model (`DM-*`), and the Use Case Model (`UC-01`–`UC-61`). Each requirement is specified using an adapted 13-field Volere atomic requirement shell with a unique stable identifier, explicit source/model references, dependencies, and a verifiable fit criterion. All requirements represent authored engineering specifications pending external stakeholder consultation and legal counsel sign-off (see [`../validation/verification-validation-report.md`](../validation/verification-validation-report.md)); non-functional quality requirements are specified separately in [`non-functional.md`](./non-functional.md).
 
 
 ## Capability inventory
