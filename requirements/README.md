@@ -4,8 +4,8 @@
 **Team:** Team Singapore (Sanjay Dutta, Maximilian Munz, Prateek Puranik, Naga-Bhuvana Karri, Yadnee Pawar, Atharva Vivek Dabeer)  
 **Specification Standard:** [Volere Requirements Specification Template](https://www.volere.org/templates/) & ISO/IEC 25010 Product Quality Model  
 **Submission Date:** 11.12.2026
-**GOSPL Traceability Explorer:** [https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/)
-**
+
+**Traceability Explorer:** [Visit GOSPL-Traceability-Explorer](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/)
 
 ---
 
