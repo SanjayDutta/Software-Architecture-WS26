@@ -105,3 +105,27 @@ All artifacts use a consistent cross-referencing scheme:
    * Check [`validation/verification-validation-report.md`](./validation/verification-validation-report.md) for how validated statutory obligations are separated from working assumptions (`A1`–`A19`).
    * Check [`traceability/traceability-matrix.md`](./traceability/traceability-matrix.md) for bidirectional Goal ↔ Use Case ↔ FR ↔ NFR links and iterative synchronization notes.
    * Check [`ai-usage/ai-usage-statement.md`](./ai-usage/ai-usage-statement.md) for the Schmid et al. per-task AI plan, verification steps, and OpenRouter privacy compliance attestation.
+
+## 5. GOSPL Traceability Explorer
+
+The **[GOSPL Traceability Explorer](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/)** is a companion requirements engineering tool that makes the project’s architectural reasoning easier to navigate and review. It connects stakeholder concerns and regulatory requirements with goals, tasks, quality goals, use cases, domain concepts and functional requirements.
+
+Use the Explorer to:
+
+- **Understand architectural decisions:** Follow recorded relationships from a stakeholder concern to the goals, use cases and requirements that address it.
+- **Investigate change impact:** Explore forward and backward traceability to identify artifacts potentially affected by a proposed change.
+- **Review coverage and gaps:** Use traceability matrices and coverage analysis to identify missing links and areas requiring further investigation.
+- **Inspect supporting evidence:** Examine artifact descriptions, lifecycle and review statuses, source provenance and relationship rationale.
+- **Support collaborative reviews:** Share direct artifact links and export traceability information for discussion and documentation.
+
+### Available Workspaces
+
+| Workspace | Purpose |
+|---|---|
+| [Dashboard](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/) | View an overview of the canonical artifact inventory. |
+| [Knowledge Graph](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/graph/) | Explore artifact relationships, traceability paths and supporting evidence. |
+| [Artifact Explorer](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/artifacts/) | Search and inspect individual artifacts and their provenance. |
+| [Traceability Matrix](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/matrix/) | Compare artifact groups through dynamic traceability matrices. |
+| [Coverage and Gaps](https://sanjaydutta.github.io/GOSPL-Traceability-Explorer/gaps/) | Identify structural coverage gaps for further review. |
+
+The Explorer presents the project’s current canonical architectural and requirements dataset. **Recorded traceability indicates documented relationships; it does not independently establish requirement satisfaction, implementation correctness or legal compliance.**
