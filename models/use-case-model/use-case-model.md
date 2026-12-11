@@ -1,6 +1,9 @@
 # GOSPL Use-Case-Models (Task 6)
 
+
+
 ## UC-01: Cast or Revise Vote
+
 ![Use-Case-1: Cast or revise a vote](./use-case-1-voting.png)
 
 | | |
@@ -11,21 +14,21 @@
 | **Trigger** | The actor opens the ballot of an open meeting |
 | **Includes** | Authenticate, Calculate voting power |
 | **Extended by** | Exercise veto, at the extension point "after choices selected" |
- 
+
 ### Preconditions
 - The meeting is open for voting and the voting `Deadline` has not passed.
 - The record-date entitlement snapshot exists.
 - The resolutions to vote on are on the agenda.
 - No active `Proxy` covers the resolutions the shareholder votes on directly.
- 
+
 ### Postconditions (success)
 - A new `VoteInstruction` version is stored in the `Ballot`. The earlier version is superseded but kept.
 - A `AuditEntry` is appended.
 - The actor sees a confirmation with a version reference.
- 
+
 ### Postconditions (failure)
 - The ballot is unchanged and the rejected attempt is logged.
- 
+
 ### Main success scenario
 1. The actor opens the ballot. The system runs *Authenticate* (include).
 2. The system runs *Calculate voting power* (include) and shows the agenda with the actor's `VotingEntitlement` and the current ballot status.
@@ -35,7 +38,7 @@
 6. The system creates a new `VoteInstruction` version per changed resolution and updates the `Ballot`.
 7. The system appends the `AuditEntry`.
 8. The system confirms the submission.
- 
+
 ### Alternative and exception flows
 - **1a:** Authentication fails or the party is not verified. The system denies access.
 - **2a:** The entitlement is zero or missing. The system rejects the action, explains why and logs it.
@@ -47,7 +50,7 @@
 - **5b:** An active proxy covers the resolution. The system blocks the direct vote and points the shareholder to *Delegate or revoke proxy*.
 - **5c:** The session has expired. The system re-authenticates and preserves the unsaved choices.
 - **7a:** The audit write fails. The system rolls back step 6, so no vote is accepted without an audit entry.
- 
+
 ---
 
 ## UC-02: Delegate or Revoke Proxy
@@ -60,22 +63,22 @@
 | **Secondary actor** | Representative |
 | **Goal** | Assign or withdraw voting authority to a representative in real time |
 | **Trigger** | The shareholder chooses "Delegate" or "Revoke" for a meeting |
-| **Includes** | Authenticate, Validate eligibility, Accept or decline proxy |
-| **Extended by** | Switch active proxy, at the extension point "after eligibility validated" |
- 
+| **Includes** | Authenticate, Validate eligibility |
+| **Extended by** | Switch active proxy, at the extension point "after eligibility validated"; Accept or decline proxy, when a delegation is proposed |
+
 ### Preconditions
 - The shareholder holds a `VotingEntitlement` for the meeting.
 - Company rules permit proxies for this meeting and share class.
 - The chosen representative is a `Party` known to the system.
- 
+
 ### Postconditions (success)
 - **Delegation:** a `Proxy` with scope and validity period links the shareholder, representative and meeting, and its status is Active.
 - **Revocation:** the proxy status is Revoked, effective immediately, and the representative can no longer submit instructions.
 - In both cases the other party is notified and an `AuditEntry` is appended.
- 
+
 ### Postconditions (failure)
 - No proxy change occurs and the shareholder keeps full voting rights.
- 
+
 ### Main success scenario (delegate)
 1. The shareholder opens proxy management. The system runs *Authenticate* (include) and lists existing proxies.
 2. The shareholder selects "Delegate voting rights".
@@ -85,9 +88,9 @@
 6. The system runs *Validate eligibility* (include). It checks that the representative is verified, the scope is within company rules, and no conflicting active proxy exists.
 7. The shareholder confirms with step-up authentication.
 8. The system creates the `Proxy` with status Pending and notifies the representative.
-9. The representative authenticates and runs *Accept or decline proxy* (include). The representative accepts and the proxy becomes Active.
+9. The representative authenticates and runs *Accept or decline proxy* (extend). The representative accepts and the proxy becomes Active.
 10. The system appends audit entries for the grant and the acceptance, then confirms to the shareholder.
- 
+
 ### Alternative and exception flows
 - **1a:** Authentication fails. The system denies access.
 - **3a:** The proxy-change deadline has passed. Delegation is rejected.
@@ -102,23 +105,21 @@
 - **R2:** The representative submits an instruction at the same moment as the revocation. The system orders the two events by timestamp and rejects any instruction after the revocation.
 - **R3:** Instructions already cast under the revoked proxy stay in force until the shareholder revises them (A4).
 - **10a:** The audit write fails. The system rolls back the proxy change.
- 
----
 
+---
 
 ## UC-03: View and validate Voting Results
 
 ![Use-Case-3: View the voting results](./use-case-3-results.png)
 
-
 | | |
 |---|---|
-| **Primary actor** | Shareholder |
+| **Primary actor** | Shareholder (viewing); Voting Scrutineer (validation) |
 | **Other actors** | Representative, Board of Directors, AGM Administrator |
-| **Goal** | See the outcome of each resolution, including weighted totals and veto effects, and how the actor's own votes counted |
-| **Trigger** | The actor opens the results of a meeting |
-| **Includes** | Authenticate |
- 
+| **Goal** | See the outcome of each resolution, including weighted totals and veto effects, and how the actor's own votes counted; validate voting results before certification |
+| **Trigger** | The actor opens the results of a meeting, or the Voting Scrutineer starts result validation after voting closes |
+| **Includes** | Authenticate (View results and Validate voting result); Check audit trail (Validate voting result) |
+
 ### Preconditions
 - The actor is a known `Party` who is entitled to see this meeting:
   - a shareholder with a `VotingEntitlement` for the meeting,
@@ -126,14 +127,19 @@
   - a board member, or
   - an AGM administrator.
 - The meeting has results to show (see alternative flow 4a for earlier states).
- 
+- For validation, the voting period has closed and the Voting Scrutineer is authorized to validate the voting result.
+- The accepted voting instructions and relevant audit trail are available for validation.
+
 ### Postconditions (success)
 - The actor has seen the results permitted for their role.
-- No domain data is changed.
- 
+- The Voting Scrutineer has validated the voting result and the result is certified according to the applicable meeting rules.
+- The validation and certification event is recorded in the audit trail.
+- No other domain data is changed.
+
 ### Postconditions (failure)
 - No results are shown. The actor sees the reason, such as an authorisation failure or a pending status.
- 
+- If validation fails, the result remains uncertified and is not presented as a final result.
+
 ### Main success scenario
 1. The actor opens the results area. The system runs *Authenticate* (include).
 2. The system lists the meetings the actor may view.
@@ -147,7 +153,16 @@
    - the certification time and the certifying scrutineers.
 6. For a shareholder, the system also shows their own ballot history, their voting weight and any proxy used. For a representative, it shows the same for the shareholders they represented, within their proxy scope.
 7. The actor optionally opens a resolution for detail, such as the veto summary.
- 
+
+### Validation scenario (Voting Scrutineer)
+1. The Voting Scrutineer opens the result-validation function. The system runs *Authenticate* (include).
+2. The system runs *Check audit trail* (include) and makes the relevant voting evidence available.
+3. The Voting Scrutineer checks the accepted voting instructions and the evidence used for counting.
+4. The system calculates the weighted totals using the applicable voting entitlements and required majority.
+5. The Voting Scrutineer reviews and validates the voting result.
+6. The system records the validation and certification event in the audit trail.
+7. The system makes the certified result available to authorized actors through *View results*.
+
 ### Alternative and exception flows
 - **1a:** Authentication fails. The system denies access.
 - **2a:** The actor is entitled to no meeting. The system shows an empty list and an explanation.
@@ -156,5 +171,10 @@
 - **5a (veto):** A resolution is Blocked by veto. The system shows that a veto applied and its summary. It does not reveal the filing shareholder's identity to anyone but administrators.
 - **6a:** A representative's proxy has been revoked. The representative sees only data from the period of validity.
 - **7a:** Retrieval fails. The system shows an error and offers a retry.
- 
+- **V1:** Authentication of the Voting Scrutineer fails. The system denies access to result validation.
+- **V2:** The audit trail is unavailable or inconsistent. The system does not certify the result and marks it as Under review.
+- **V3:** The voting evidence or calculated totals cannot be verified. The result remains uncertified until the issue is resolved.
+- **V4:** The Voting Scrutineer rejects the result. The system records the reason and does not present the result as certified.
+
 ---
+
