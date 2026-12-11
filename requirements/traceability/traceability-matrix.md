@@ -5,8 +5,8 @@
 To guarantee that every requirement in GOSPL is justified by an originating stakeholder need or external source—and that every system goal is operationalized by concrete use cases, functional requirements, and verifiable quality criteria—all artifacts share a uniform identifier scheme:
 
 * **Origins:** Stakeholders `S01`–`S10` & Distinct Concerns `S01-C01`–`S10-C02` ([`../stakeholders/stakeholder-table.md`](../stakeholders/stakeholder-table.md)) · Non-Stakeholder Sources `RS-01`–`RS-05`, `STD-01`–`STD-03`, `PRJ-01` ([`../sources/requirements-sources.md`](../sources/requirements-sources.md))
-* **Models:** Domain Concepts ([`../models/domain-model/domain-model.md`](../models/domain-model/domain-model.md)) · Functional Goals `G0`–`G10`, Sub-Goals `G1.1`–`G1.2`, Tasks `T1.1a`–`T56`, and Quality Goals `QG1`–`QG15` ([`../models/goal-model/goal-model.md`](../models/goal-model/goal-model.md))
-* **Scenarios:** UML Use Case Model ([`../models/use-case-model/use-case-diagram.md`](../models/use-case-model/use-case-diagram.md)) & Detailed Textual Use Cases `UC-01`–`UC-03` ([`../use-cases/`](../use-cases/)) + ecomposition Catalog `UC-04`–`UC-55`
+* **Scenarios:** UML Use Case Model ([`../models/use-case-model/use-case-diagram.md`](../models/use-case-model/use-case-diagram.md)) & Detailed Textual Use Cases `UC-01`–`UC-03` ([`../use-cases/`](../use-cases/)) + Extended Decomposition Catalog `UC-04`–`UC-61` ([`../models/use-case-model/extended-use-case-catalog.md`](../models/use-case-model/extended-use-case-catalog.md))
+* **Requirements:** Functional Requirements `FR-001`–`FR-184` ([`../requirements/functional.md`](../requirements/functional.md)) · Non-Functional Requirements `NFR-01`–`NFR-46` ([`../requirements/non-functional.md`](../requirements/non-functional.md))
 * **Requirements:** Functional Requirements `FR-001`–`FR-184` ([`../requirements/functional.md`](../requirements/functional.md)) · Non-Functional Requirements `NFR-01`–`NFR-46` ([`../requirements/non-functional.md`](../requirements/non-functional.md))
 
 
