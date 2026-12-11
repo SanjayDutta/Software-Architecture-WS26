@@ -6,25 +6,27 @@
 
 ## 1. Scope and Objectives
 
-This report documents the verification and validation activities performed on the functional requirements of the GOSPL Shareholder Governance Platform. The objective is to assess the completeness, consistency, correctness, verifiability and traceability of the requirements in relation to stakeholder concerns, system goals, domain concepts, use cases and regulatory sources.
+This report documents the verification and validation activities performed on the functional and non-functional requirements and supporting models of the GOSPL Shareholder Governance Platform. The objective is to assess the completeness, consistency, correctness, verifiability and traceability of the requirements in relation to stakeholder concerns, system goals, quality goals, domain concepts, use cases, quality standards and regulatory sources.
 
 Verification assesses whether the requirements are specified correctly and consistently with the available sources and models. Validation assesses whether the requirements reflect actual stakeholder needs and applicable domain and regulatory obligations.
 
-The report covers the 184 functional requirements in the [functional requirements specification](../requirements/functional.md). 
+The report covers the **184 functional requirements** (`FR-001`–`FR-184`) in the [functional requirements specification](../requirements/functional.md), the **46 non-functional requirements** (`NFR-01`–`NFR-46`) in the [non-functional requirements specification](../requirements/non-functional.md), and their synchronization across the stakeholder, goal, domain, and use-case models.
 
 ## 2. Consulted Sources
 
 | Source ID | Source consulted | Purpose of consultation | What was verified against it |
 |---|---|---|---|
 | S01–S10 | [Stakeholder analysis (S01–S10)](../stakeholders/stakeholder-table.md) | Assess stakeholder needs, concerns, responsibilities and functional scope. | Identified concerns, responsibilities, functional scope and competing needs. |
-| — | [Goal model](../models/goal-model.md) | Assess alignment with system goals, operational tasks and goal refinements. | Goal and task references and refinements. |
-| — | [Domain model](../models/domain-model.md) | Assess consistency with domain concepts, relationships and business rules. | Domain terminology, concepts, relationships and business rules. |
-| — | [Use case model](../models/use-case-diagram.md) and textual specifications | Assess coverage of main scenarios, alternative flows and exceptional behaviour. | Main scenarios, alternative flows and exceptional behaviour, within the available detailed specifications. |
+| — | [Goal model](../models/goal-model/goal-model.md) | Assess alignment with system goals, operational tasks, quality goals and goal refinements. | Goal, task and quality-goal (`QG1`–`QG15`) references and refinements. |
+| — | [Domain model](../models/domain-model/domain-model.md) | Assess consistency with domain concepts, relationships and business rules. | Domain terminology, 50 `DM-*` concepts, relationships and business rules. |
+| — | [Use case model](../models/use-case-model/use-case-diagram.md), [extended catalog](../models/use-case-model/extended-use-case-catalog.md) and textual specifications | Assess coverage of main scenarios, alternative flows and exceptional behaviour. | Main scenarios, alternative flows and exceptional behaviour (`UC-01`–`UC-61`). |
 | — | [Requirements sources](../sources/requirements-sources.md) | Identify relevant regulatory and domain obligations. | Regulatory and domain obligations used in derivation. |
 | RS-02 | [Directive 2007/36/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007L0036), as amended by [Directive (EU) 2017/828](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L0828) | Assess shareholder participation, voting and representation obligations. | Record-date eligibility, electronic vote receipt and counting confirmations, proxy appointment, revocation and multi-principal representation (Articles 3c, 4, 7, 8, 10–12). |
 | RS-03 | [Commission Implementing Regulation (EU) 2018/1212](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1212) | Assess shareholder identification, information exchange and voting confirmation obligations. | Shareholder identification, entitlement reconciliation, information transmission and voting confirmation requirements (Articles 2–10). |
 | RS-04 | [General Data Protection Regulation (EU) 2016/679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679) | Assess personal data processing, retention and data subject rights. | Data minimization, lawful processing, storage limitation, data subject rights and processing security (Articles 5, 6, 12–18, 25 and 32). |
-| — | [Functional requirements specification](../requirements/functional.md) | Assess requirement quality, dependencies and fit criteria. | Requirement descriptions, template fields, dependencies and fit criteria. |
+| — | [Functional requirements specification](../requirements/functional.md) | Assess requirement quality, dependencies and fit criteria. | Requirement descriptions, template fields, dependencies and fit criteria (`FR-001`–`FR-184`). |
+| — | [Non-functional requirements specification](../requirements/non-functional.md) | Assess ISO/IEC 25010 quality coverage, measurable criteria, operating contexts and verification approaches. | All 46 Volere NFR snow cards (`NFR-01`–`NFR-46`), workload assumptions (`WA-01`–`WA-12`) and trade-off resolutions. |
+| STD-01 / STD-02 | ISO/IEC 25010 (2023/2011), W3C WCAG 2.2 Level AA, OWASP ASVS Level 2 | Verify completeness of quality attribute taxonomy and technical security/accessibility baselines. | Quality characteristic ranking, accessibility acceptance criteria (`NFR-29`) and security controls (`NFR-15`–`NFR-24`). |
 | — | [Traceability matrix](../traceability/traceability-matrix.md) | Assess relationships between requirements and their sources. | Source references, relationship integrity and reference coverage. |
 | PRJ-01 | Team PIBA and SA Lab project sheets | Assess alignment with the project objectives and constraints. | Project problem statements, intended benefits, functional scope and course constraints relevant to requirements engineering. |
 
@@ -97,6 +99,13 @@ Automated resource and graph validation checks completed without reported errors
 
 The checks support the reviewed structural integration only. They do not constitute acceptance testing of GOSPL or establish that all editable diagrams are synchronized with the consolidated models.
 
+### 4.4 Non-Functional Requirements Verification (`NFR-01` – `NFR-46`)
+
+All 46 non-functional requirements in [`../requirements/non-functional.md`](../requirements/non-functional.md) (`26 Must`, `18 Should`, `2 Could`) were verified against Task 8 and Volere quality criteria:
+- **ISO/IEC 25010 Completeness:** All nine product quality characteristics were systematically evaluated (`Security`, `Functional Suitability`, and `Reliability` ranked *Critical*; `Interaction Capability`, `Performance Efficiency`, and `Maintainability` ranked *High*; `Compatibility` and `Flexibility` ranked *Medium*; `Safety` justified as *Not relevant*), with an explicit conflict priority rule (§2.3).
+- **Measurability, Context & Verification Approach:** 100% of `NFR-01`–`NFR-46` specify a quantitative or pass/fail **Fit Criterion**, explicit **Operating Context(s)** (`OC-A`–`OC-G`), a concrete **Verification Method** (*Test, Inspection, Analysis, Demonstration*), and bidirectional mappings to `QG1`–`QG15` and `S01`–`S10`.
+- **Conflict & Privacy Verification:** Verified resolution of competing quality drivers—most notably pseudonymous `Party` IDs inside hash-chained `AuditEntry` records to reconcile GDPR erasure (`RS-04.3`, `NFR-23d`) with tamper-evident auditability (`NFR-19`), acceptance-time authority re-evaluation (`NFR-43`), atomic vote-plus-audit persistence (`NFR-13`, `NFR-46`), and strict prohibition of personal data transmission to OpenRouter (`NFR-24`, `C-01`).
+
 ## 5. Identified Issues and Resolutions
 
 The verification process identified inconsistencies, compound requirements and missing functional obligations. The following table summarizes significant revisions and their remaining qualifications.
@@ -137,5 +146,6 @@ No real stakeholder consultation is evidenced in this work package. Regulatory i
 | Scenario and domain coverage | Complete detailed scenario flow and domain invariant assessment, including use cases without detailed source flows. |
 | Model synchronization | Check editable diagrams against the consolidated model representation. |
 | Feasibility and acceptance testing | Evaluate implementation and external system constraints and execute GOSPL acceptance tests when an implementation is available. |
+| Workload & SLA assumptions (`A1`–`A19`) | Quantitative NFR workload estimates (`WA-01`–`WA-12`: e.g., 50k shareholders, 30 resolutions, 50 submissions/s peak, 10-year retention `WA-09`), availability/RTO targets (`99.9%`, `RPO = 0`, `RTO ≤ 30 min`), substitute usability participants (`SUS ≥ 75`), 10% prototype load-test scaling, and team-estimated MoSCoW / satisfaction scores (`A1`–`A19` in `non-functional.md` §8) remain engineering assumptions requiring supervisor, legal, and benchmark validation. |
 
 These items represent open validation obligations rather than established facts. Where validation reveals incorrect assumptions or conflicts, affected requirements, models and traceability relationships must be revised consistently through controlled changes.
